@@ -1,4 +1,3 @@
-
 macro(print_list list message)
     list(REMOVE_DUPLICATES ${list})
 

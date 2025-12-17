@@ -1,4 +1,4 @@
-# CMakeLists.txt (timeloop/)
+# CMakeLists.txt (timeloop)
 
 cmake_minimum_required(VERSION 3.10)
 project(Timeloop CXX)
@@ -60,3 +60,4 @@ set(BUILD_BASE_DIR ${CMAKE_SOURCE_DIR} CACHE INTERNAL "Base build directory")
 
 # --- 4. Add Subdirectories ---
 add_subdirectory(src)
+add_subdirectory(tests)

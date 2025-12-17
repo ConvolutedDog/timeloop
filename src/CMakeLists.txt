@@ -277,7 +277,12 @@ set(MAPPERLIB_SOURCES
 
 # Check for pat directory (mimicking scons error check)
 if(NOT EXISTS "${CMAKE_SOURCE_DIR}/src/pat")
-    message(FATAL_ERROR "ERROR: 'src/pat' not found. Please ensure 'pat-public/src/pat' is copied/linked to 'src/pat'.")
+    message(
+        FATAL_ERROR
+        "ERROR: 'src/pat' not found. Please create a symbolic link to the source "
+        "code for the power-area-timing model and place it in src/pat. E.g., ln -s "
+        "pat-public/src/pat src/pat."
+    )
 endif()
 
 # --- 4. Library Targets (timeloop-model and timeloop-mapper) ---
@@ -305,10 +310,6 @@ target_link_libraries(${TIMELOOP_MAPPER_NAME} PUBLIC ${BASE_CORE_LIBS})
 # Set output names
 set_target_properties(${TIMELOOP_MODEL_NAME} PROPERTIES OUTPUT_NAME timeloop-model)
 set_target_properties(${TIMELOOP_MAPPER_NAME} PROPERTIES OUTPUT_NAME timeloop-mapper)
-
-# Install libraries
-install(TARGETS ${TIMELOOP_MODEL_NAME} DESTINATION ${BUILD_BASE_DIR}/lib)
-install(TARGETS ${TIMELOOP_MAPPER_NAME} DESTINATION ${BUILD_BASE_DIR}/lib)
 
 if(LINK_STATIC)
     set(CORE_LIBS
@@ -386,7 +387,6 @@ function(add_timeloop_executable target_name)
     add_executable(${target_name} ${ARG_SOURCES})
     target_link_libraries(${target_name} PRIVATE ${CORE_LIBS} ${ARG_LIBS})
     target_compile_options(${target_name} PRIVATE ${COMMON_CXX_FLAGS})
-    install(TARGETS ${target_name} DESTINATION ${BUILD_BASE_DIR}/bin)
 endfunction()
 
 add_timeloop_executable(timeloop-metrics SOURCES ${METRICS_SOURCES})
